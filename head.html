@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Routing Protocols Reviewer — Interactive Labs &amp; CLI Trainer</title>
+<meta name="claude:search" content="An interactive CCNA-style study tool for IP routing. Cisco Packet Tracer-style diagrams animate static routing, RIP, EIGRP, OSPF and default routes, with detailed notes, the exact IOS commands and show outputs, command syntax decoders, a hands-on IOS CLI simulator, subnet and wildcard drills, configuration puzzles and an expanded quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#1b2733;--sub:#5b6b7b;--line:#d5dce4;--acc:#0d9488;--amb:#b7791f;--red:#d64550;--blu:#2b6cb0;--vio:#7c3aed;--org:#ea580c;--ok:#16a34a;--term:#0f1720;--termink:#7ee8c7;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1720;--card:#16212d;--ink:#e6edf3;--sub:#8b9bab;--line:#263545;--acc:#2dd4bf;--amb:#f5b942;--red:#f0616d;--blu:#5aa9ff;--vio:#a78bfa;--org:#fb923c;--ok:#4ade80;--term:#0a1017}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1720;--card:#16212d;--ink:#e6edf3;--sub:#8b9bab;--line:#263545;--acc:#2dd4bf;--amb:#f5b942;--red:#f0616d;--blu:#5aa9ff;--vio:#a78bfa;--org:#fb923c;--ok:#4ade80;--term:#0a1017}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{font-weight:600;font-size:22px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.prog{font:500 12px "IBM Plex Mono",monospace;color:var(--acc);white-space:nowrap}
+.sub{color:var(--sub);margin:2px 0 0;font-size:14px}
+nav{display:flex;gap:2px;overflow-x:auto;margin:14px 0 8px;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav button{flex:none;border:0;border-bottom:2px solid transparent;background:none;color:var(--sub);padding:10px 9px;font:500 13.5px "IBM Plex Sans",sans-serif;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ink);border-color:var(--acc)}
+.pbar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;margin:0 0 14px}
+.pbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:14px}
+.card h2{margin:0;font-size:18px;font-weight:600}
+.card h3{margin:16px 0 4px;font-size:15px;font-weight:600}
+.tag{color:var(--sub);margin:2px 0 10px;font-size:14px}
+svg{width:100%;height:auto;display:block;background:#fff;border-radius:6px;border:1px solid var(--line);color:#1b2733}
+.lk{stroke:#111;stroke-width:2}.lk.d{stroke-dasharray:6 4}.lk.s{stroke:#e11d2e;fill:none;stroke-width:2.2}
+.lk.x{opacity:.35}
+.tg{font:600 7.5px "IBM Plex Mono",monospace;fill:#222;text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:3}
+.md{font:500 6.5px "IBM Plex Sans",sans-serif;fill:#555;text-anchor:middle}
+.nm{font:600 7.5px "IBM Plex Sans",sans-serif;fill:#111;text-anchor:middle}
+.bub rect{fill:#fffbe6;stroke:#444;stroke-width:.8}
+.bub text{font:600 6.5px "IBM Plex Mono",monospace;fill:#222;text-anchor:middle}
+.bub{animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0}}
+.area{fill:none;stroke:#2b6cb0;stroke-width:1.2;stroke-dasharray:5 4}
+.cap{min-height:44px;margin:10px 0 6px;font-size:14.5px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--acc);border-radius:6px;padding:9px 14px;font:500 14px "IBM Plex Sans",sans-serif;background:var(--acc);color:#06201c;cursor:pointer}
+.btn.g{background:none;color:var(--acc)}.btn.w{background:none;color:var(--amb);border-color:var(--amb)}
+.btn:active{opacity:.7}
+.btn:disabled{opacity:.4;cursor:default}
+ul,ol{padding-left:22px;margin:6px 0}li{margin:3px 0}
+dl{margin:4px 0}dt{font-weight:600;font-size:14px;color:var(--amb)}dd{margin:0 0 8px;color:var(--sub);font-size:14px}
+code{font:500 12.5px "IBM Plex Mono",monospace;background:var(--bg);padding:1px 5px;border-radius:4px}
+pre,.term{background:var(--term);color:var(--termink);border-radius:6px;padding:12px;font:500 12px/1.6 "IBM Plex Mono",monospace;overflow:auto;white-space:pre;margin:6px 0}
+.term{max-height:300px;min-height:70px}
+.wk{border-top:1px solid var(--line);padding:8px 0}.wk code{display:block;overflow-x:auto;white-space:pre;background:var(--term);color:var(--termink);padding:6px 8px}.wk span{display:block;margin-top:4px;font-size:14px;color:var(--sub)}
+.tw{overflow-x:auto}table{border-collapse:collapse;font-size:13px;width:100%}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}th{background:var(--bg)}
+table.rt td{font-family:"IBM Plex Mono",monospace;font-size:12px}
+table.wrap td,table.wrap th{white-space:normal}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:8px 10px;font:500 12px "IBM Plex Mono",monospace;cursor:pointer;text-align:left}
+.chip.used{opacity:.25;pointer-events:none}
+.chip.on{border-color:var(--acc);color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:10px 12px;font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,transparent)}.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 18%,transparent)}
+/* ---- added study components (same palette, fonts and card style) ---- */
+.note,.warn,.trap,.tip{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 8%,var(--card));border-radius:0 6px 6px 0;padding:9px 12px;margin:10px 0;font-size:14px}
+.warn{border-color:var(--amb);background:color-mix(in srgb,var(--amb) 10%,var(--card))}
+.trap{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,var(--card))}
+.tip{border-color:var(--blu);background:color-mix(in srgb,var(--blu) 8%,var(--card))}
+.note b,.warn b,.trap b,.tip b{font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.mini{border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:var(--bg)}
+.mini b{display:block;font:600 15px "IBM Plex Mono",monospace;color:var(--acc)}
+.mini span{display:block;font-size:12.5px;color:var(--sub);margin-top:2px;line-height:1.4}
+@media (max-width:560px){.grid3{grid-template-columns:1fr 1fr}}
+.pill{display:inline-block;font:600 10.5px "IBM Plex Mono",monospace;padding:1px 6px;border-radius:10px;border:1px solid var(--line);color:var(--sub);vertical-align:1px;white-space:nowrap}
+.pill.rip{color:var(--blu);border-color:var(--blu)}.pill.eigrp{color:var(--vio);border-color:var(--vio)}.pill.ospf{color:var(--org);border-color:var(--org)}.pill.default,.pill.static{color:var(--sub)}.pill.basics,.pill.verify{color:var(--amb);border-color:var(--amb)}
+.mono{font-family:"IBM Plex Mono",monospace}
+.muted{color:var(--sub);font-size:13.5px}
+.syn{border:1px solid var(--line);border-radius:6px;margin:8px 0;background:var(--bg);overflow:hidden}
+.syn summary{cursor:pointer;padding:9px 11px;font:600 13px "IBM Plex Mono",monospace;list-style:none;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.syn summary::-webkit-details-marker{display:none}
+.syn summary:before{content:"▸";color:var(--acc);font-size:11px;width:9px;flex:none}
+.syn[open] summary:before{content:"▾"}
+.syn summary .mt{color:var(--sub);font-weight:500;font-size:11px}
+.synbody{padding:2px 12px 12px;border-top:1px solid var(--line);background:var(--card)}
+.synline{display:block;background:var(--term);color:var(--termink);padding:9px 11px;border-radius:6px;font:500 12px/1.6 "IBM Plex Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 8px}
+table.parts{font-size:13px;width:100%}
+table.parts td{white-space:normal;vertical-align:top;border:0;border-bottom:1px solid var(--line);padding:6px 6px 6px 0}
+table.parts td:first-child{font:600 12px "IBM Plex Mono",monospace;color:var(--acc);width:31%;padding-right:10px}
+table.parts tr:last-child td{border-bottom:0}
+.exline{font:500 12px "IBM Plex Mono",monospace;background:var(--bg);padding:6px 9px;border-radius:5px;display:block;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+.gcard{border:1px solid var(--line);border-radius:7px;padding:12px 13px;margin:10px 0;background:var(--card)}
+.gcard h3{margin:0 0 4px;font:600 14px "IBM Plex Mono",monospace;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.gcard .synline{margin:8px 0 6px}
+.inp{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:9px 11px;font:500 13px "IBM Plex Sans",sans-serif;outline:none}
+.inp:focus{border-color:var(--acc)}
+/* interactive terminal */
+.devbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.devbar .lbl{font:600 11px "IBM Plex Mono",monospace;color:var(--sub);margin-right:2px}
+.termwrap{background:var(--term);border-radius:8px;overflow:hidden;border:1px solid #1e2c3a;cursor:text}
+.termbar{display:flex;align-items:center;gap:6px;padding:7px 11px;background:#0a121b;border-bottom:1px solid #1e2c3a;font:600 11px "IBM Plex Mono",monospace;color:#b6c7d6}
+.termbar i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.termbar .tt{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tout{height:340px;overflow-y:auto;padding:11px 12px;font:500 12px/1.55 "IBM Plex Mono",monospace;color:var(--termink);white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;scrollbar-width:thin}
+.tout .tc{color:#f5f7fa;font-weight:600}.tout .terr{color:#ff8a8a}.tout .tdim{color:#8496a8}.tout .twarn{color:#ffd27a}.tout .tinfo{color:#8bd3ff}.tout .tsys{color:#f5c542}
+.tinrow{display:flex;align-items:flex-start;gap:6px;border-top:1px solid #1e2c3a;padding:8px 12px;background:#0b141d}
+.tprompt{font:600 12px/1.55 "IBM Plex Mono",monospace;color:#5eead4;white-space:nowrap}
+.tin{flex:1;min-width:0;background:none;border:0;outline:0;color:#f5f7fa;font:500 12px/1.55 "IBM Plex Mono",monospace;padding:0;caret-color:#5eead4;border-radius:0}
+.coach{border-left:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 7%,var(--card));border-radius:0 6px 6px 0;padding:9px 12px;margin-top:10px;font-size:13.5px;min-height:40px}
+.coach b{font-family:"IBM Plex Mono",monospace;font-size:12.5px}
+.coach:empty{display:none}
+.tasks{list-style:none;padding:0;margin:8px 0 2px}
+.tasks li{padding:6px 0 6px 24px;position:relative;border-bottom:1px dashed var(--line);font-size:14px}
+.tasks li:last-child{border-bottom:0}
+.tasks li:before{content:"○";position:absolute;left:2px;top:5px;font-family:"IBM Plex Mono",monospace;color:var(--sub);font-weight:600}
+.tasks li.ok:before{content:"✓";color:var(--acc)}
+.tasks li.ok{color:var(--sub)}
+.hintbox{border:1px dashed var(--amb);background:color-mix(in srgb,var(--amb) 8%,var(--card));border-radius:6px;padding:9px 12px;margin-top:10px;font-size:14px}
+.hintbox:empty{display:none}
+.hintbox code{display:inline-block;background:var(--term);color:var(--termink);padding:2px 6px;margin-top:3px}
+.donebanner{border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));border-radius:6px;padding:10px 12px;margin-top:10px;font-size:14px}
+.drillq{font:600 15px "IBM Plex Sans",sans-serif;margin:8px 0}
+.case{border:1px solid var(--line);border-left:3px solid var(--amb);border-radius:0 6px 6px 0;padding:10px 12px;margin:10px 0;background:var(--bg);font-size:14px}
+.case b{display:block;margin-bottom:2px}
+#chalmap{max-width:600px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.bub,.shake{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><h1>Routing Protocols Reviewer</h1><div class="prog" id="prog">0 completed</div></div>
+<p class="sub">Static, RIP, EIGRP, OSPF and default routing on a Packet Tracer-style lab — with animations, hands-on IOS CLI, syntax decoders and drills.</p>
+<nav id="nav"></nav>
+<div class="pbar"><i id="pbar"></i></div>
+<div id="app"></div>
+</main>
+<script>
